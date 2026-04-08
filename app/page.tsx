@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Image from 'next/image'
 
 /* ── CC LOGO ── */
 function CCLogo({ size = 32 }: { size?: number }) {
@@ -69,6 +70,83 @@ function WaitlistForm({ id }: { id: string }) {
   )
 }
 
+/* ── SCREENSHOT GALLERY ── */
+const TABS = [
+  {
+    id: 'overview',
+    label: 'Overview',
+    file: 'CC Product Demo Dflt.png',
+    caption: 'Claude Desktop and Claude Companion — side by side. Claude is the brain. Companion is where he lives.',
+  },
+  {
+    id: 'today',
+    label: 'Today',
+    file: 'today02.png',
+    caption: 'Wake up to your whole day — already organized. Tasks, reminders, overdue invoices, email summaries. Claude handles the brief. You just show up.',
+  },
+  {
+    id: 'feed',
+    label: 'Feed',
+    file: 'Feed01.png',
+    caption: 'Claude pushes what matters to your Feed. Business snapshot, finance alerts, pinned to the Cork Board in one click — visible on every tab.',
+  },
+  {
+    id: 'browse',
+    label: 'Browse',
+    file: 'Browse01.png',
+    caption: 'A full browser, inside the app. Read anything. Highlight any text — pin it to the Cork Board instantly. No switching to Chrome.',
+  },
+  {
+    id: 'clyde',
+    label: '¢ Clyde',
+    file: 'clyde01.png',
+    caption: 'Clyde knows your schedule, your finances, your taste in music. He remembers. He nudges. He never makes you feel dumb for asking.',
+  },
+  {
+    id: 'desk',
+    label: 'Desk',
+    file: 'Desk01.png',
+    caption: 'Drop a file. Claude reads it with you. Highlight a line — he sees it instantly. You and Claude work on it together, in the same window.',
+  },
+]
+
+function ScreenshotGallery() {
+  const [active, setActive] = useState(0)
+
+  return (
+    <div className="gallery-wrap">
+      {/* Tab bar */}
+      <div className="gallery-tabs">
+        {TABS.map((t, i) => (
+          <button
+            key={t.id}
+            className={`gallery-tab${active === i ? ' active' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Image */}
+      <div className="gallery-img-wrap">
+        <Image
+          src={`/screenshots/${TABS[active].file}`}
+          alt={TABS[active].label}
+          width={1456}
+          height={816}
+          className="gallery-img"
+          priority={active === 0}
+          unoptimized
+        />
+      </div>
+
+      {/* Caption */}
+      <p className="gallery-caption">{TABS[active].caption}</p>
+    </div>
+  )
+}
+
 /* ── PAGE ── */
 export default function Home() {
   return (
@@ -128,71 +206,9 @@ export default function Home() {
           <p className="hero-note">Mac App · Early Access · Free to join</p>
         </section>
 
-        {/* APP WINDOW MOCKUP */}
-        <div className="app-preview">
-          <div className="app-window">
-            <div className="app-titlebar">
-              <div className="dot dot-r"/><div className="dot dot-y"/><div className="dot dot-g"/>
-              <div className="app-tabs">
-                <span className="app-tab active">Today</span>
-                <span className="app-tab">Feed</span>
-                <span className="app-tab">Browse</span>
-                <span className="app-tab">Desk</span>
-                <span className="app-tab clyde-tab">¢ Clyde</span>
-              </div>
-            </div>
-            <div className="app-body">
-              <div className="app-card">
-                <div className="app-card-label">Morning</div>
-                {[
-                  {done:true,  text:'check email'},
-                  {done:true,  text:'invoice follow-up — lisa'},
-                  {done:false, text:'terry call — 2pm'},
-                  {done:false, text:'property taxes doc'},
-                  {done:false, text:'private screening rsvp'},
-                ].map((t,i) => (
-                  <div key={i} className="task-item">
-                    <div className={`task-dot${t.done?' done':''}`}/>
-                    <span>{t.text}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="app-card">
-                <div className="app-card-label">¢ Clyde</div>
-                <div className="clyde-bubble">
-                  hey — 4 unread emails, one needs a reply today. also ur soundflow renewal hits in 3 days. want me to remind u tomorrow morning?
-                </div>
-              </div>
-              <div className="app-card">
-                <div className="app-card-label">Finance</div>
-                {[
-                  {label:'Invoice #24 — Lisa', val:'Pending', cls:'warn'},
-                  {label:'Invoice #23 — MNA',  val:'Paid',    cls:'good'},
-                  {label:'SoundFlow renewal',  val:'Apr 11',  cls:'warn'},
-                  {label:'Amex — sorted',      val:'Done',    cls:'good'},
-                ].map((r,i) => (
-                  <div key={i} className="finance-row">
-                    <span className="finance-label">{r.label}</span>
-                    <span className={`finance-val ${r.cls}`}>{r.val}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="app-card">
-                <div className="app-card-label">Build Queue</div>
-                {[
-                  {done:true,  text:'feed channels spec'},
-                  {done:true,  text:'today tab v2'},
-                  {done:false, text:'clyde long-term memory'},
-                  {done:false, text:'claudecompanion.cc live'},
-                ].map((t,i) => (
-                  <div key={i} className="task-item">
-                    <div className={`task-dot${t.done?' done':''}`}/>
-                    <span>{t.text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* SCREENSHOT GALLERY */}
+        <div className="gallery-section">
+          <ScreenshotGallery/>
         </div>
 
         {/* PROBLEM */}
@@ -218,12 +234,14 @@ export default function Home() {
             <h2 className="section-heading">Everything you need. <em>Claude handles the rest.</em></h2>
             <div className="features-grid">
               {[
-                {icon:'[ Today ]',  title:'Your morning, handled',             desc:"Wake up to a full daily brief. Tasks, reminders, email summaries, calendar — already organized. Claude reads what matters and tells you what needs your attention.",              badge:'Live',       live:true},
-                {icon:'[ Feed ]',   title:'Claude reaches out to you',         desc:"Instead of you asking Claude for everything, Claude surfaces what matters to your feed. Briefings, alerts, updates — like a personal assistant who stays ahead of you.",             badge:'Live',       live:true},
-                {icon:'[ $uite ]',  title:'Finance that takes care of itself', desc:"Send invoices. Sort your bank statements. Track what you owe and what you're owed. Claude handles the money layer — without you opening a spreadsheet.",                           badge:'Live',       live:true},
-                {icon:'[ Desk ]',   title:'Drop a file. Claude reads it.',     desc:"PDFs, documents, images — drop them on the Desk and Claude is already there. Highlight a line and ask a question. No copy-pasting. No switching apps.",                             badge:'Live',       live:true},
-                {icon:'[ Office ]', title:'Docs, sheets, email — coming',      desc:"Why open Google Docs when Claude can just write the document? The full office suite is coming — built around what Claude can do, not what Microsoft built in 1995.",                 badge:'Coming Soon',live:false},
-                {icon:'[ Add-ons ]',title:'Builders welcome',                  desc:"Claude Companion is a platform. Developers can build their own modules — website builders, video editors, creative tools — and they plug right in as tabs.",                        badge:'In Design',  live:false},
+                {icon:'[ Today ]',  title:'Your morning, handled',             desc:"Wake up to a full daily brief. Tasks, reminders, email summaries, calendar — already organized. Claude reads what matters and tells you what needs your attention.",           badge:'Live', live:true},
+                {icon:'[ Feed ]',   title:'Claude reaches out to you',         desc:"Instead of you asking Claude for everything, Claude surfaces what matters to your feed. Briefings, alerts, updates — like a personal assistant who stays ahead of you.",          badge:'Live', live:true},
+                {icon:'[ $uite ]',  title:'Finance that takes care of itself', desc:"Send invoices. Sort your bank statements. Track what you owe and what you're owed. Claude handles the money layer — without you opening a spreadsheet.",                        badge:'Live', live:true},
+                {icon:'[ Desk ]',   title:'Drop a file. Claude reads it.',     desc:"PDFs, documents, images — drop them on the Desk and Claude is already there. Highlight a line and he sees it instantly. You work on it together, in the same window.",            badge:'Live', live:true},
+                {icon:'[ Browse ]', title:'The browser, without the browser',  desc:"A full web browser built into the app. Read anything. Highlight any text and pin it to the Cork Board — one click, visible on every tab, all session long.",                     badge:'Live', live:true},
+                {icon:'[ Cork Board ]', title:'Pin anything. From anywhere.',  desc:"The Cork Board lives on every tab. See something worth keeping in Feed, Browse, Clyde, or Desk — pin it. It stays for your whole day, no matter where you go in the app.",      badge:'Live', live:true},
+                {icon:'[ Office ]', title:'Docs, sheets, email — coming',      desc:"Why open Google Docs when Claude can just write the document? The full office suite is coming — built around what Claude can do, not what Microsoft built in 1995.",              badge:'Coming Soon', live:false},
+                {icon:'[ Add-ons ]',title:'Builders welcome',                  desc:"Claude Companion is a platform. Developers can build their own modules — website builders, video editors, creative tools — and they plug right in as tabs.",                     badge:'In Design', live:false},
               ].map((f,i) => (
                 <div key={i} className="feature-card">
                   <span className="feature-icon">{f.icon}</span>
@@ -243,15 +261,17 @@ export default function Home() {
               <div>
                 <p className="section-label">Meet Clyde</p>
                 <h2 className="section-heading">The AI inside the AI who actually <em>knows you.</em></h2>
-                <p className="section-body">Clyde is Claude Companion&apos;s built-in personal agent. He lives in the app, remembers everything, and is a complete expert on how Claude Companion works. He nudges you when something needs attention, answers questions in plain English, and gets smarter the longer you use it. The assistant who never forgets — and never makes you feel dumb for asking.</p>
+                <p className="section-body">Clyde is Claude Companion&apos;s built-in personal agent. He lives in the app, remembers everything, and is a complete expert on how Claude Companion works. He knows your schedule, your finances, your taste in music. He nudges you when something needs attention and answers questions in plain English. The assistant who never forgets — and never makes you feel dumb for asking.</p>
               </div>
               <div className="clyde-visual">
                 {[
-                  {from:'clyde', text:"morning! terry call's at 2pm — want me to pull up ur notes from last time before then?"},
-                  {from:'user',  text:"yes please, and remind me 15 min before"},
-                  {from:'clyde', text:"done. also — amex statement came in. i sorted 94% of it automatically. got 3 transactions i wanna check w u on. whenever ur ready"},
-                  {from:'user',  text:"show me after the call"},
-                  {from:'clyde', text:"got it. i'll remind u at 3:15. have a good call con"},
+                  {from:'clyde', text:"hey con, here's ur day: 9:30 AM team standup · 2:00 PM design review · 6:00 PM yoga. also u have 2 emails worth looking at and that riverside studios invoice is still overdue"},
+                  {from:'user',  text:"what's the deal with that invoice?"},
+                  {from:'clyde', text:"invoice #42 for riverside studios — $1,200, 14 days overdue rn. want me to flag it as needs attention?"},
+                  {from:'user',  text:"yeah do that. also can you remind me to call them at 11?"},
+                  {from:'clyde', text:"done — flagged it and set a reminder for 11 AM to call riverside studios abt the invoice"},
+                  {from:'user',  text:"hey r any of the bands i like playing nearby soon?"},
+                  {from:'clyde', text:"yeah actually a couple this week con: · Kaytranada — Warsaw, Fri 8 PM · Machine Girl — Brooklyn Paramount, Sat 8 PM. want me to add em to ur calendar?"},
                 ].map((m,i) => (
                   <div key={i} className={`clyde-msg from-${m.from}`}>{m.text}</div>
                 ))}
@@ -271,9 +291,11 @@ export default function Home() {
             {[
               {name:'Today Tab',       status:'live',    desc:'Daily planner, tasks, reminders, email — all in one morning brief'},
               {name:'FeedCC',          status:'live',    desc:"Claude's unified display surface — cards, briefings, alerts"},
+              {name:'Browse',          status:'live',    desc:'Full browser built in — pin anything to the Cork Board instantly'},
+              {name:'Cork Board',      status:'live',    desc:'Persistent across every tab — pin anything, access it anywhere'},
               {name:'InvoiceCC',       status:'live',    desc:'Send invoices, generate PDFs, track payments — no software needed'},
               {name:'SortCC',          status:'live',    desc:'AI sorts your bank and card statements automatically'},
-              {name:'Desk',            status:'live',    desc:'Drop files, Claude reads them. PDFs, docs, images — all here'},
+              {name:'Desk',            status:'live',    desc:'Drop files, Claude reads them with you. Collaborate in the same window.'},
               {name:'¢ Clyde',         status:'soon',    desc:'Your personal agent — long-term memory, always-on nudges'},
               {name:'OfficeCC',        status:'dev',     desc:'Docs, sheets, and email — replaces the whole office suite'},
               {name:'AIccountantCC',   status:'dev',     desc:'Tax rules, quarterly estimates, deductions — saves you hundreds'},
