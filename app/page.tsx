@@ -41,7 +41,6 @@ function WaitlistForm({ id }: { id: string }) {
     e.preventDefault()
     setStatus('loading')
     try {
-      // Replace LOOPS_FORM_ID below with your Loops form endpoint ID
       const res = await fetch('https://app.loops.so/api/newsletter-form/LOOPS_FORM_ID', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -121,7 +120,7 @@ export default function Home() {
             <em>Already running your day.</em>
           </h1>
           <p className="hero-sub">
-            No setup. No configuration. No learning curve.
+            Claude handles the setup. You just show up.
             Claude Companion is the app where Claude is already there —
             managing your morning, your inbox, your finances, and your work.
           </p>
@@ -216,15 +215,15 @@ export default function Home() {
         <section className="features-section">
           <div className="section-inner">
             <p className="section-label">What It Does</p>
-            <h2 className="section-heading">Everything you need. <em>Nothing to configure.</em></h2>
+            <h2 className="section-heading">Everything you need. <em>Claude handles the rest.</em></h2>
             <div className="features-grid">
               {[
-                {icon:'[ Today ]',  title:'Your morning, handled',          desc:"Wake up to a full daily brief. Tasks, reminders, email summaries, calendar — already organized. Claude reads what matters and tells you what needs your attention.",                                                      badge:'Live',       live:true},
-                {icon:'[ Feed ]',   title:'Claude reaches out to you',      desc:"Instead of you asking Claude for everything, Claude surfaces what matters to your feed. Briefings, alerts, updates — like a personal assistant who stays ahead of you.",                                                     badge:'Live',       live:true},
-                {icon:'[ $uite ]',  title:'Finance that takes care of itself', desc:"Send invoices. Sort your bank statements. Track what you owe and what you're owed. Claude handles the money layer — without you opening a spreadsheet.",                                                               badge:'Live',       live:true},
-                {icon:'[ Desk ]',   title:'Drop a file. Claude reads it.',  desc:"PDFs, documents, images — drop them on the Desk and Claude is already there. Highlight a line and ask a question. No copy-pasting. No switching apps.",                                                                    badge:'Live',       live:true},
-                {icon:'[ Office ]', title:'Docs, sheets, email — coming',   desc:"Why open Google Docs when Claude can just write the document? The full office suite is coming — built around what Claude can do, not what Microsoft built in 1995.",                                                        badge:'Coming Soon',live:false},
-                {icon:'[ Add-ons ]',title:'Builders welcome',               desc:"Claude Companion is a platform. Developers can build their own modules — website builders, video editors, creative tools — and they plug right in as tabs.",                                                              badge:'In Design',  live:false},
+                {icon:'[ Today ]',  title:'Your morning, handled',             desc:"Wake up to a full daily brief. Tasks, reminders, email summaries, calendar — already organized. Claude reads what matters and tells you what needs your attention.",              badge:'Live',       live:true},
+                {icon:'[ Feed ]',   title:'Claude reaches out to you',         desc:"Instead of you asking Claude for everything, Claude surfaces what matters to your feed. Briefings, alerts, updates — like a personal assistant who stays ahead of you.",             badge:'Live',       live:true},
+                {icon:'[ $uite ]',  title:'Finance that takes care of itself', desc:"Send invoices. Sort your bank statements. Track what you owe and what you're owed. Claude handles the money layer — without you opening a spreadsheet.",                           badge:'Live',       live:true},
+                {icon:'[ Desk ]',   title:'Drop a file. Claude reads it.',     desc:"PDFs, documents, images — drop them on the Desk and Claude is already there. Highlight a line and ask a question. No copy-pasting. No switching apps.",                             badge:'Live',       live:true},
+                {icon:'[ Office ]', title:'Docs, sheets, email — coming',      desc:"Why open Google Docs when Claude can just write the document? The full office suite is coming — built around what Claude can do, not what Microsoft built in 1995.",                 badge:'Coming Soon',live:false},
+                {icon:'[ Add-ons ]',title:'Builders welcome',                  desc:"Claude Companion is a platform. Developers can build their own modules — website builders, video editors, creative tools — and they plug right in as tabs.",                        badge:'In Design',  live:false},
               ].map((f,i) => (
                 <div key={i} className="feature-card">
                   <span className="feature-icon">{f.icon}</span>
@@ -295,7 +294,7 @@ export default function Home() {
         {/* WAITLIST */}
         <section className="waitlist-section" id="waitlist">
           <p className="section-label" style={{textAlign:'center', marginBottom:'1rem'}}>Early Access</p>
-          <h2 className="waitlist-headline">Be first in. <em>No setup required.</em></h2>
+          <h2 className="waitlist-headline">Be first in. <em>Claude handles the rest.</em></h2>
           <p className="waitlist-sub">Join the waitlist and we&apos;ll let you know when Claude Companion is ready for you. Mac App, early access. Free to join.</p>
           <WaitlistForm id="bottom-form"/>
           <p className="hero-note" style={{textAlign:'center', marginTop:'1rem'}}>No spam. Just the launch.</p>
